@@ -10,7 +10,7 @@ export default function AuthShell({ title, subtitle, children }: { title: string
     <div className="auth-page">
       <Seo title={title} noindex />
       <div className="auth-art">
-        <LogoMark className="logo-mark" />
+        <LogoMark className="logo-mark" light />
         <div>
           <h2>{t('brand.slogan')}</h2>
           <p>{t('home.heroSubtitle')}</p>

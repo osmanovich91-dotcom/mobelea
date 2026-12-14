@@ -16,9 +16,9 @@ for (const f of files.filter((x) => x.endsWith('.js'))) {
   const js = readFileSync(join(assets, f), 'utf8').replace(/<\/script/gi, '<\\/script');
   html = html.replace(new RegExp(`<script[^>]+src="\\./assets/${f.replace('.', '\\.')}"[^>]*></script>`), () => `<script type="module">${js}</script>`);
 }
-const favicon = readFileSync(join(dir, 'favicon.svg'), 'utf8');
+const favicon = readFileSync(join(dir, 'favicon.png')).toString('base64');
 html = html
-  .replace(/<link rel="icon"[^>]*>/, `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(favicon)}" />`)
+  .replace(/<link rel="icon"[^>]*>/, `<link rel="icon" type="image/png" href="data:image/png;base64,${favicon}" />`)
   .replace(/<link rel="manifest"[^>]*>\s*/, '')
   .replace(/<link rel="apple-touch-icon"[^>]*>\s*/, '');
 if (/src="\.\/assets\//.test(html) || /href="\.\/assets\//.test(html)) throw new Error('Some assets were not inlined');

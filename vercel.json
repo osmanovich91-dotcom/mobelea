@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/((?!api/|assets/|images/|icons/|favicon\\.svg|robots\\.txt|manifest\\.webmanifest).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|images/|icons/|favicon\\.png|robots\\.txt|manifest\\.webmanifest).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
