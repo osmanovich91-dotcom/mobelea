@@ -5,14 +5,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # While Pages "Source" is still "Deploy from a branch", GitHub's own "pages build and deployment"
-  # publishes the raw source (a blank page). Re-deploy the built site right after it finishes.
-  workflow_run:
-    workflows: ['pages build and deployment']
-    types: [completed]
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -55,5 +51,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # If Pages "Source" is still "Deploy from a branch", GitHub's own "pages build and deployment"
+      # run publishes the raw source code (a blank page). Wait for it so our built site goes live last.
+      - name: Wait for GitHub's branch Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            busy=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=${{ github.sha }}&per_page=20" \
+              --jq '[.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed")] | length')
+            [ "$busy" = "0" ] && exit 0
+            sleep 10
+          done
       - id: deployment
         uses: actions/deploy-pages@v4
