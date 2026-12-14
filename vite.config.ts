@@ -5,7 +5,8 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [react()],
   build: {
-    target: 'es2022',
+    // Wide browser support (older phones in Egypt): Safari 14+, Chrome 87+.
+    target: ['es2020', 'safari14', 'chrome87', 'firefox78', 'edge88'],
     rolldownOptions: {
       output: {
         // Long-lived vendor chunks so app deploys don't invalidate cached libraries.

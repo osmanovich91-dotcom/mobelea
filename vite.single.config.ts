@@ -9,7 +9,8 @@ export default defineConfig({
   define: { 'import.meta.env.VITE_HASH_ROUTER': JSON.stringify('true') },
   build: {
     outDir: 'dist-single',
-    target: 'es2022',
+    // Wide browser support (older phones in Egypt): Safari 14+, Chrome 87+.
+    target: ['es2020', 'safari14', 'chrome87', 'firefox78', 'edge88'],
     assetsInlineLimit: 100_000_000,
     cssCodeSplit: false,
     rolldownOptions: { output: { codeSplitting: false } },
