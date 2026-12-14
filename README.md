@@ -94,6 +94,10 @@ select id, 'admin' from auth.users where phone = '201XXXXXXXXX';   -- or: where 
 
 Use `'moderator'` instead of `'admin'` for a moderator. Moderators can approve and reject ads, handle reports and moderate reviews. Only admins can manage users, stores, categories, locations, content and the audit log. To revoke a role, delete the matching row from `public.user_roles`.
 
+## Deploying to GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds the site and publishes it to `https://osmanovich91-dotcom.github.io/mobelea/` on every push to `main`. One-time setup: go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. With the default "Deploy from a branch" setting, GitHub serves the unbuilt source code, and you get a blank white page. Pages can't rewrite deep links, so this build uses hash URLs (`/mobelea/#/search`). Add the Pages URL to the Supabase redirect URLs.
+
 ## Deploying to Vercel
 
 1. Import the GitHub repository in Vercel. The framework (Vite) and the settings in `vercel.json` are detected automatically.
