@@ -92,6 +92,12 @@ insert into public.user_roles (user_id, role)
 select id, 'admin' from auth.users where phone = '201XXXXXXXXX';   -- or: where email = 'you@example.com'
 ```
 
+You can also pre-authorise a number before that person signs up. They get the role automatically the moment they confirm that number by SMS code (01001121612 is already pre-authorised as admin):
+
+```sql
+insert into public.admin_invites (phone, role) values ('2010XXXXXXXX', 'admin');
+```
+
 Use `'moderator'` instead of `'admin'` for a moderator. Moderators can approve and reject ads, handle reports and moderate reviews. Only admins can manage users, stores, categories, locations, content and the audit log. To revoke a role, delete the matching row from `public.user_roles`.
 
 ## Deploying to GitHub Pages
