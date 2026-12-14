@@ -1,13 +1,30 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import AuthShell, { FieldError, isEmail } from './AuthShell';
 import { Spinner } from '../../components/Feedback';
-import { supabase, SITE_URL } from '../../lib/supabase';
+import { REQUIRE_PHONE_VERIFICATION, supabase, SITE_URL } from '../../lib/supabase';
 import { useI18n } from '../../contexts/I18nContext';
 import { normalizeDigits, toE164Egypt } from '../../utils/phone';
 import { errorKey } from '../../utils/errors';
 
 export default function ForgotPassword() {
+  return REQUIRE_PHONE_VERIFICATION ? <ForgotPasswordFlow /> : <ForgotPasswordContact />;
+}
+
+/** Without SMS (or a real email on the account) there is no self-service reset: users contact the team. */
+function ForgotPasswordContact() {
+  const { t } = useI18n();
+  return (
+    <AuthShell title={t('auth.forgotTitle')} subtitle={t('auth.forgotNoSms')}>
+      <div className="stack">
+        <Link to="/page/contact" className="btn btn-primary btn-block">{t('pages.contact')}</Link>
+        <Link to="/login" className="btn btn-ghost btn-block">{t('nav.login')}</Link>
+      </div>
+    </AuthShell>
+  );
+}
+
+function ForgotPasswordFlow() {
   const { t } = useI18n();
   const navigate = useNavigate();
   const [method, setMethod] = useState<'phone' | 'email'>('phone');

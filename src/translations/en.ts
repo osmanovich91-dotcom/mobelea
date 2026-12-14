@@ -216,6 +216,9 @@ const en = {
     emptyBody: 'Try removing some filters or searching with a different word.',
   },
   auth: {
+    registerSubtitleNoSms: 'Join Mobelea for free with your mobile number and a password.',
+    confirmEmailOn: 'Sign-up is not enabled yet. The site owner needs to turn off "Confirm email" in Supabase.',
+    forgotNoSms: 'Password reset by SMS is not available yet. Contact the Mobelea team and we will help you get back into your account.',
     loginTitle: 'Welcome back',
     loginSubtitle: 'Log in with your mobile number or email.',
     registerTitle: 'Create your account',

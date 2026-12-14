@@ -35,3 +35,14 @@ export function formatEgyptPhone(e164: string | null | undefined): string {
 export function whatsappLink(e164: string, text: string): string {
   return `https://wa.me/${e164.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
 }
+
+/** Login email behind a phone-number account (used while SMS verification is off). No email is ever sent to it. */
+export function phoneLoginEmail(e164: string): string {
+  return `${e164.replace(/^\+/, '')}@phone.mobelea.com`;
+}
+
+/** Recovers +20XXXXXXXXXX from a phone-login email, or null. */
+export function phoneFromLoginEmail(email: string | null | undefined): string | null {
+  const m = /^(20\d{10})@phone\.mobelea\.com$/.exec(email ?? '');
+  return m ? `+${m[1]}` : null;
+}

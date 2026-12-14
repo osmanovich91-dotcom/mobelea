@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Plus, ShieldCheck, Smartphone } from 'lucide-react';
+import { REQUIRE_PHONE_VERIFICATION } from '../../lib/supabase';
 import Seo from '../../components/Seo';
 import Avatar from '../../components/Avatar';
 import { useI18n } from '../../contexts/I18nContext';
@@ -12,7 +13,7 @@ import { formatEgyptPhone } from '../../utils/phone';
 
 export default function Overview() {
   const { t } = useI18n();
-  const { user, profile, phoneVerified } = useAuth();
+  const { user, profile, phoneVerified, accountPhone } = useAuth();
   const { unreadMessages } = useCounts();
   const { count: favCount } = useFavorites();
   const { data: ads } = useAsync(() => listMyAds(user!.id), [user?.id]);
@@ -24,11 +25,11 @@ export default function Overview() {
         <Avatar name={profile?.full_name} url={profile?.avatar_url} size="md" />
         <div className="grow">
           <h1 style={{ fontSize: '1.5rem', marginBottom: 2 }}>{t('account.hello', { name: profile?.full_name || '' })}</h1>
-          <span className="muted small" dir="ltr">{formatEgyptPhone(user?.phone ? `+${user.phone}` : null) || user?.email}</span>
+          <span className="muted small" dir="ltr">{formatEgyptPhone(accountPhone) || user?.email}</span>
         </div>
         <Link to="/sell" className="btn btn-gold"><Plus size={18} /> {t('nav.sell')}</Link>
       </div>
-      {phoneVerified ? (
+      {!REQUIRE_PHONE_VERIFICATION ? null : phoneVerified ? (
         <div className="alert alert-success"><ShieldCheck size={18} /> {t('auth.verified')}</div>
       ) : (
         <div className="alert alert-warning row-between">

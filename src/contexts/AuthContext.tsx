@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
-import { supabase } from '../lib/supabase';
+import { REQUIRE_PHONE_VERIFICATION, supabase } from '../lib/supabase';
+import { phoneFromLoginEmail } from '../utils/phone';
 import type { AppRole, Profile } from '../types/models';
 
 interface AuthValue {
@@ -13,6 +14,8 @@ interface AuthValue {
   isStaff: boolean;
   /** Phone confirmed by SMS OTP in Supabase Auth */
   phoneVerified: boolean;
+  /** The account's phone number (+20…), verified or not. */
+  accountPhone: string | null;
   canPublish: boolean;
   refreshProfile: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -62,6 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AuthValue>(() => {
     const user = session?.user ?? null;
     const phoneVerified = Boolean(user?.phone && user.phone_confirmed_at);
+    const accountPhone = user?.phone ? `+${user.phone.replace(/^\+/, '')}` : phoneFromLoginEmail(user?.email);
     return {
       session,
       user,
@@ -71,7 +75,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin: roles.includes('admin'),
       isStaff: roles.includes('admin') || roles.includes('moderator'),
       phoneVerified,
-      canPublish: phoneVerified && !profile?.is_suspended,
+      accountPhone,
+      // The database enforces the same rule in can_publish().
+      canPublish: Boolean(user) && !profile?.is_suspended && (!REQUIRE_PHONE_VERIFICATION || phoneVerified),
       refreshProfile: () => loadProfile(user?.id),
       signOut: async () => {
         await supabase.auth.signOut();

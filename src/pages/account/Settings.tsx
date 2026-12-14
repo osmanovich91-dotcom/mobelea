@@ -6,7 +6,7 @@ import { FieldError, isEmail, isStrongPassword } from '../auth/AuthShell';
 import { useI18n } from '../../contexts/I18nContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
-import { supabase, SITE_URL } from '../../lib/supabase';
+import { REQUIRE_PHONE_VERIFICATION, supabase, SITE_URL } from '../../lib/supabase';
 import { updateProfile } from '../../services/profiles';
 import { formatEgyptPhone } from '../../utils/phone';
 import { errorKey } from '../../utils/errors';
@@ -14,7 +14,7 @@ import type { Lang } from '../../types/models';
 
 export default function Settings() {
   const { t, lang, setLang } = useI18n();
-  const { user, phoneVerified, signOut } = useAuth();
+  const { user, phoneVerified, accountPhone, signOut } = useAuth();
   const { notify } = useToast();
   const navigate = useNavigate();
   const [email, setEmail] = useState(user?.email ?? '');
@@ -63,7 +63,7 @@ export default function Settings() {
     navigate('/');
   };
 
-  const phone = user.phone ? formatEgyptPhone(`+${user.phone.replace(/^\+/, '')}`) : '';
+  const phone = formatEgyptPhone(accountPhone);
 
   return (
     <div className="stack">
@@ -82,17 +82,20 @@ export default function Settings() {
         <h2 style={{ fontSize: '1.15rem', margin: 0 }}>{t('account.changePhone')}</h2>
         <div className="row-between">
           <span className="row" style={{ gap: 8 }}>
-            {phoneVerified ? <ShieldCheck size={18} color="var(--green)" /> : <ShieldAlert size={18} color="var(--gold)" />}
+            {REQUIRE_PHONE_VERIFICATION && (phoneVerified ? <ShieldCheck size={18} color="var(--green)" /> : <ShieldAlert size={18} color="var(--gold)" />)}
             <span dir="ltr">{phone || '—'}</span>
-            <span className="small muted">{phoneVerified ? t('common.verified') : t('common.notVerified')}</span>
+            {REQUIRE_PHONE_VERIFICATION && <span className="small muted">{phoneVerified ? t('common.verified') : t('common.notVerified')}</span>}
           </span>
-          <Link to={phoneVerified ? '/verify-phone?change=1' : '/verify-phone'} className="btn btn-outline btn-sm">
-            {phoneVerified ? t('common.edit') : t('auth.verifyNow')}
-          </Link>
+          {REQUIRE_PHONE_VERIFICATION && (
+            <Link to={phoneVerified ? '/verify-phone?change=1' : '/verify-phone'} className="btn btn-outline btn-sm">
+              {phoneVerified ? t('common.edit') : t('auth.verifyNow')}
+            </Link>
+          )}
         </div>
       </section>
 
-      <form className="card stack" onSubmit={onEmail} noValidate>
+      {/* The login email of phone-number accounts must not change, so email editing is only offered with SMS verification on. */}
+      {REQUIRE_PHONE_VERIFICATION && <form className="card stack" onSubmit={onEmail} noValidate>
         <h2 style={{ fontSize: '1.15rem', margin: 0 }}>{t('account.changeEmail')}</h2>
         <div className="field">
           <label htmlFor="set-email">{t('auth.email')}</label>
@@ -101,7 +104,7 @@ export default function Settings() {
           <FieldError msg={emailErr} />
         </div>
         <div><button className="btn btn-primary btn-sm" disabled={busy === 'email'}>{busy === 'email' ? t('common.saving') : t('common.save')}</button></div>
-      </form>
+      </form>}
 
       <form className="card stack" onSubmit={onPassword} noValidate>
         <h2 style={{ fontSize: '1.15rem', margin: 0 }}>{t('account.changePassword')}</h2>

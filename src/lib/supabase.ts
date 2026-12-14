@@ -15,3 +15,7 @@ export const supabase = createClient(url ?? 'http://localhost:54321', key ?? 'mi
 });
 
 export const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined) ?? window.location.origin).replace(/\/$/, '');
+
+/** When false (current setting), accounts are created with phone + password and no SMS code.
+ *  Must match site_settings 'auth.require_phone_verification' in the database. */
+export const REQUIRE_PHONE_VERIFICATION = import.meta.env.VITE_REQUIRE_PHONE_VERIFICATION === 'true';

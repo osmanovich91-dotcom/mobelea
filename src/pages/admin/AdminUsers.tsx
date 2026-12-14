@@ -10,7 +10,7 @@ import { useAsync } from '../../hooks/useAsync';
 import { listUsers, setSuspended } from '../../services/admin';
 import type { AdminUserRow } from '../../types/models';
 import { formatDate, formatNumber } from '../../utils/format';
-import { formatEgyptPhone } from '../../utils/phone';
+import { formatEgyptPhone, phoneFromLoginEmail } from '../../utils/phone';
 import { errorKey } from '../../utils/errors';
 
 const PAGE_SIZE = 25;
@@ -72,10 +72,10 @@ export default function AdminUsers() {
                       {u.is_suspended && <div className="small" style={{ color: 'var(--danger)' }}>{t('admin.suspended')}{u.suspended_reason ? `: ${u.suspended_reason}` : ''}</div>}
                     </td>
                     <td dir="ltr">
-                      {u.phone ? formatEgyptPhone(`+${u.phone.replace(/^\+/, '')}`) : '—'}{' '}
+                      {u.phone ? formatEgyptPhone(`+${u.phone.replace(/^\+/, '')}`) : formatEgyptPhone(phoneFromLoginEmail(u.email)) || '—'}{' '}
                       {u.phone_verified && <ShieldCheck size={14} color="var(--green)" aria-label={t('common.verified')} />}
                     </td>
-                    <td dir="ltr">{u.email ?? '—'}</td>
+                    <td dir="ltr">{phoneFromLoginEmail(u.email) ? '—' : u.email ?? '—'}</td>
                     <td>{t(`admin.sellerTypes.${u.seller_type}`)}</td>
                     <td>{formatNumber(Number(u.ads_count), lang)}</td>
                     <td>{(u.roles ?? []).map((r) => t(`admin.roleNames.${r}`)).join(', ') || '—'}</td>

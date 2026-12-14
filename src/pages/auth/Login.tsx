@@ -2,10 +2,10 @@ import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import AuthShell, { FieldError } from './AuthShell';
 import { Spinner } from '../../components/Feedback';
-import { supabase } from '../../lib/supabase';
+import { REQUIRE_PHONE_VERIFICATION, supabase } from '../../lib/supabase';
 import { useI18n } from '../../contexts/I18nContext';
 import { useAuth } from '../../contexts/AuthContext';
-import { toE164Egypt } from '../../utils/phone';
+import { phoneLoginEmail, toE164Egypt } from '../../utils/phone';
 import { errorKey } from '../../utils/errors';
 
 export default function Login() {
@@ -29,9 +29,13 @@ export default function Login() {
     if (!isEmail && !phone) return setError(t('validation.phone'));
     if (!password) return setError(t('validation.required'));
     setBusy(true);
-    const { error: err } = isEmail
+    let { error: err } = isEmail
       ? await supabase.auth.signInWithPassword({ email: identifier.trim(), password })
-      : await supabase.auth.signInWithPassword({ phone: phone!, password });
+      : await supabase.auth.signInWithPassword({ email: phoneLoginEmail(phone!), password });
+    // Accounts created while SMS verification was on log in with the real phone identity.
+    if (err && phone && REQUIRE_PHONE_VERIFICATION) {
+      ({ error: err } = await supabase.auth.signInWithPassword({ phone, password }));
+    }
     setBusy(false);
     if (err) {
       if (/phone not confirmed/i.test(err.message) && phone) {

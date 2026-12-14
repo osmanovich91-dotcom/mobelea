@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import { ShieldAlert, Smartphone } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useI18n } from '../contexts/I18nContext';
+import { REQUIRE_PHONE_VERIFICATION } from '../lib/supabase';
 import { LoadingBlock } from './Feedback';
 
 /** Route guard. UI convenience only: the database enforces every rule with RLS. */
@@ -22,7 +23,7 @@ export default function RequireAuth({ children, verified, staff, admin }: { chil
   if (profile?.is_suspended && verified) {
     return <div className="container section"><div className="alert alert-danger">{t('auth.suspended')}</div></div>;
   }
-  if (verified && !phoneVerified) {
+  if (verified && REQUIRE_PHONE_VERIFICATION && !phoneVerified) {
     return (
       <div className="container section">
         <div className="empty-state">

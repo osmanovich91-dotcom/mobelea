@@ -2,10 +2,10 @@ import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import AuthShell, { FieldError, isEmail, isStrongPassword, PENDING_EMAIL_KEY } from './AuthShell';
 import { Spinner } from '../../components/Feedback';
-import { supabase } from '../../lib/supabase';
+import { REQUIRE_PHONE_VERIFICATION, supabase } from '../../lib/supabase';
 import { useI18n } from '../../contexts/I18nContext';
 import { useAuth } from '../../contexts/AuthContext';
-import { toE164Egypt } from '../../utils/phone';
+import { phoneLoginEmail, toE164Egypt } from '../../utils/phone';
 import { errorKey } from '../../utils/errors';
 
 export default function Register() {
@@ -35,6 +35,21 @@ export default function Register() {
     setFormError('');
     if (Object.keys(errs).length) return;
     setBusy(true);
+    if (!REQUIRE_PHONE_VERIFICATION) {
+      // SMS verification is switched off: the phone number is the username (mapped to a login email, nothing is sent).
+      const { data, error } = await supabase.auth.signUp({
+        email: phoneLoginEmail(phone!),
+        password: form.password,
+        options: { data: { full_name: form.fullName.trim(), preferred_language: lang, contact_phone: phone } },
+      });
+      setBusy(false);
+      if (error) return setFormError(t(/confirmation email/i.test(error.message) ? 'auth.confirmEmailOn' : errorKey(error)));
+      // Supabase returns an obfuscated user without a session when the number is already registered,
+      // or no session when "Confirm email" is still on in the dashboard.
+      if (!data.session) return setFormError(t(data.user?.identities?.length === 0 ? 'errors.userExists' : 'auth.confirmEmailOn'));
+      navigate(next, { replace: true });
+      return;
+    }
     // Phone + password sign-up. Supabase sends a real SMS OTP via the configured provider.
     const { error } = await supabase.auth.signUp({
       phone: phone!,
@@ -48,7 +63,7 @@ export default function Register() {
   };
 
   return (
-    <AuthShell title={t('auth.registerTitle')} subtitle={t('auth.registerSubtitle')}>
+    <AuthShell title={t('auth.registerTitle')} subtitle={t(REQUIRE_PHONE_VERIFICATION ? 'auth.registerSubtitle' : 'auth.registerSubtitleNoSms')}>
       <form className="stack" onSubmit={submit} noValidate>
         <div className="field">
           <label htmlFor="fullName">{t('auth.fullName')}</label>
@@ -61,11 +76,13 @@ export default function Register() {
           <span className="hint">{t('auth.phoneHint')}</span>
           <FieldError msg={errors.phone} />
         </div>
-        <div className="field">
-          <label htmlFor="email">{t('auth.emailOptional')}</label>
-          <input id="email" className="input" dir="ltr" type="email" autoComplete="email" value={form.email} onChange={set('email')} aria-invalid={!!errors.email} />
-          <FieldError msg={errors.email} />
-        </div>
+        {REQUIRE_PHONE_VERIFICATION && (
+          <div className="field">
+            <label htmlFor="email">{t('auth.emailOptional')}</label>
+            <input id="email" className="input" dir="ltr" type="email" autoComplete="email" value={form.email} onChange={set('email')} aria-invalid={!!errors.email} />
+            <FieldError msg={errors.email} />
+          </div>
+        )}
         <div className="form-grid">
           <div className="field">
             <label htmlFor="password">{t('auth.password')}</label>

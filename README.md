@@ -74,6 +74,12 @@ The live Supabase project (`mobelea`, eu-central-1) already has every migration 
 
 To verify the security rules, run `supabase/tests/rls_smoke_test.sql` in the SQL editor. It creates test users, ads, messages and reviews, checks around 30 rules, prints `ALL CHECKS PASSED`, and rolls everything back.
 
+## Phone verification switch
+
+SMS verification is currently **off**, at the site owner's request, until an SMS provider is connected. People sign up with their mobile number and a password, and can post and message right away. Under the hood the number is mapped to a login email `20XXXXXXXXXX@phone.mobelea.com`, and nothing is ever sent to it. That needs **Authentication → Sign In / Providers → Email → "Confirm email" turned OFF** in Supabase. Password reset by SMS is unavailable in this mode, so users contact the team instead. Unverified accounts never receive admin roles automatically.
+
+To turn SMS verification back on, connect the SMS provider (below). Then set `VITE_REQUIRE_PHONE_VERIFICATION=true` in the build environment, and run `update public.site_settings set value = 'true' where key = 'auth.require_phone_verification';`.
+
 ## Required Supabase configuration (dashboard)
 
 These settings cannot be stored in the repository. Set them before launch.
