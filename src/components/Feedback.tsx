@@ -39,7 +39,7 @@ export function ErrorState({ onRetry, message }: { onRetry?: () => void; message
   const { t } = useI18n();
   return (
     <div className="empty-state" role="alert">
-      <AlertCircle size={44} color="#b3412f" />
+      <AlertCircle size={44} color="#9f1d1d" />
       <h3>{t('common.errorTitle')}</h3>
       <p className="muted">{message ?? t('common.errorBody')}</p>
       {onRetry && (

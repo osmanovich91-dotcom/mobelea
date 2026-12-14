@@ -134,7 +134,7 @@ export default function Home() {
         <section className="section-sm">
           <div className="container scroller">
             {banners.map((b) => (
-              <Link key={b.id} to={b.link || '/search'} className="cta-band" style={{ minHeight: 180, background: b.image_url ? `linear-gradient(90deg, rgba(28,47,41,.85), rgba(28,47,41,.35)), url(${publicUrl(b.image_url, 'site-media')}) center/cover` : undefined }}>
+              <Link key={b.id} to={b.link || '/search'} className="cta-band" style={{ minHeight: 180, background: b.image_url ? `linear-gradient(90deg, rgba(150,45,42,.85), rgba(150,45,42,.35)), url(${publicUrl(b.image_url, 'site-media')}) center/cover` : undefined }}>
                 <div>
                   <h2>{lang === 'ar' ? b.title_ar : b.title_en}</h2>
                   <p>{lang === 'ar' ? b.subtitle_ar : b.subtitle_en}</p>

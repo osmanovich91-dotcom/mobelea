@@ -4,8 +4,8 @@ export default function HeroArt() {
     <svg className="hero-art" viewBox="0 0 440 440" role="img" aria-hidden="true">
       <defs>
         <linearGradient id="hw" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#2f4c42" />
-          <stop offset="1" stopColor="#1c2f29" />
+          <stop offset="0" stopColor="#e2706c" />
+          <stop offset="1" stopColor="#b83c38" />
         </linearGradient>
       </defs>
       <circle cx="220" cy="220" r="210" fill="url(#hw)" />
