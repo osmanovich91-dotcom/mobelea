@@ -1,5 +1,5 @@
 import { lazy, type ReactNode } from 'react';
-import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, createHashRouter, Outlet, RouterProvider } from 'react-router-dom';
 import { I18nProvider } from './contexts/I18nContext';
 import { ToastProvider } from './contexts/ToastContext';
 import { AuthProvider } from './contexts/AuthContext';
@@ -73,7 +73,10 @@ const authed = (el: ReactNode) => <RequireAuth>{el}</RequireAuth>;
 const verified = (el: ReactNode) => <RequireAuth verified>{el}</RequireAuth>;
 const admin = (el: ReactNode) => <RequireAuth staff admin>{el}</RequireAuth>;
 
-const router = createBrowserRouter([
+// The single-file build (npm run build:single) opens from disk, where only hash URLs work.
+const createRouter = import.meta.env.VITE_HASH_ROUTER === 'true' ? createHashRouter : createBrowserRouter;
+
+const router = createRouter([
   {
     element: <Root />,
     children: [

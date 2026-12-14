@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { useToast } from './ToastContext';
 import { useI18n } from './I18nContext';
@@ -19,6 +19,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   const { notify } = useToast();
   const { t } = useI18n();
   const navigate = useNavigate();
+  const location = useLocation();
   const [ids, setIds] = useState<Set<string>>(new Set());
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   const toggle = useCallback(
     async (adId: string) => {
       if (!user) {
-        navigate(`/login?next=${encodeURIComponent(window.location.pathname)}`);
+        navigate(`/login?next=${encodeURIComponent(location.pathname)}`);
         return;
       }
       const had = ids.has(adId);
@@ -55,7 +56,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
         notify(t(errorKey(e)), 'error');
       }
     },
-    [user, ids, navigate, notify, t],
+    [user, ids, navigate, location.pathname, notify, t],
   );
 
   const value = useMemo(() => ({ isFavorite: (id: string) => ids.has(id), toggle, count: ids.size }), [ids, toggle]);

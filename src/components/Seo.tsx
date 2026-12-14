@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { SITE_URL } from '../lib/supabase';
 import { useI18n } from '../contexts/I18nContext';
 
@@ -14,9 +15,10 @@ interface SeoProps {
 /** React 19 hoists <title>, <meta> and <link> into <head>. */
 export default function Seo({ title, description, path, image, type = 'website', noindex, jsonLd }: SeoProps) {
   const { t, lang } = useI18n();
+  const location = useLocation();
   const fullTitle = title ? `${title} | Mobelea` : `Mobelea.com | ${t('brand.slogan')}`;
   const desc = (description ?? t('brand.description')).slice(0, 300);
-  const url = SITE_URL + (path ?? window.location.pathname);
+  const url = SITE_URL + (path ?? location.pathname);
   const img = image ?? `${SITE_URL}/images/og-default.png`;
   return (
     <>

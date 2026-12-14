@@ -9,7 +9,8 @@
     "typecheck": "tsc -b",
     "lint": "oxlint",
     "preview": "vite preview",
-    "gen:types": "supabase gen types typescript --project-id djdkanincjwhgkhqyivb --schema public > src/types/database.generated.ts"
+    "gen:types": "supabase gen types typescript --project-id djdkanincjwhgkhqyivb --schema public > src/types/database.generated.ts",
+    "build:single": "tsc -b && vite build --config vite.single.config.ts && node scripts/inline-single.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

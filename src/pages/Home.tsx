@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Camera, CircleDollarSign, Handshake, MapPin, MessageCircle, Search, ShieldCheck, UserPlus, Plus, Languages } from 'lucide-react';
 import Seo from '../components/Seo';
+import { SITE_URL } from '../lib/supabase';
 import HeroArt from '../components/HeroArt';
 import CategoryIcon from '../components/CategoryIcon';
 import { AdGrid } from '../components/AdCard';
@@ -76,8 +77,8 @@ export default function Home() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Mobelea.com',
-    url: window.location.origin,
-    potentialAction: { '@type': 'SearchAction', target: `${window.location.origin}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
+    url: SITE_URL,
+    potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
   };
 
   const lang = useI18n().lang;
