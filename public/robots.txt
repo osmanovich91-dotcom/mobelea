@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /admin
+Disallow: /sell
+Disallow: /login
+Disallow: /register
+Disallow: /verify-phone
+Disallow: /forgot-password
+Disallow: /reset-password
+
+Sitemap: https://mobelea.com/sitemap.xml

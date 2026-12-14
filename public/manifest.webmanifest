@@ -1,0 +1,13 @@
+{
+  "name": "Mobelea.com",
+  "short_name": "Mobelea",
+  "description": "Give Furniture a New Home. Free furniture marketplace in Egypt.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#253D35",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
