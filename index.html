@@ -26,7 +26,7 @@
       // Apply the saved language before first paint to avoid an RTL/LTR flash.
       try {
         var l = localStorage.getItem('mobelea.lang');
-        if (!l) l = (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar';
+        if (l !== 'en') l = 'ar';
         document.documentElement.lang = l;
         document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
       } catch (e) {}

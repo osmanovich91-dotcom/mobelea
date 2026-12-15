@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Bell, Heart, LayoutDashboard, LogOut, Menu, MessageCircle, Plus, Settings, ShieldCheck, Store, User, X, Search } from 'lucide-react';
 import Logo from './Logo';
@@ -100,10 +101,11 @@ export default function Header() {
         </div>
       </div>
 
-      {drawer && (
+      {/* Portal: the header's backdrop-filter would otherwise trap this fixed overlay inside the 72px header. */}
+      {drawer && createPortal(
         <div className="mobile-drawer" onClick={(e) => e.target === e.currentTarget && setDrawer(false)}>
           <div className="mobile-drawer-panel" role="dialog" aria-label={t('nav.menu')}>
-            <div className="row-between" style={{ marginBottom: 12 }}>
+            <div className="mobile-drawer-head">
               <Logo />
               <button className="icon-btn" onClick={() => setDrawer(false)} aria-label={t('nav.close')}><X size={22} /></button>
             </div>
@@ -129,7 +131,8 @@ export default function Header() {
             )}
             <div style={{ marginTop: 'auto', paddingTop: 16 }}><LanguageSwitcher /></div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </header>
   );

@@ -33,7 +33,7 @@ function lookup(dict: unknown, key: string): string | undefined {
 function initialLang(): Lang {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved === 'ar' || saved === 'en') return saved;
-  return navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'ar';
+  return 'ar'; // Arabic is the default for every new visitor
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
