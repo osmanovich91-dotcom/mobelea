@@ -9,6 +9,7 @@ import { CountsProvider } from './contexts/CountsContext';
 import { isSupabaseConfigured } from './lib/supabase';
 import MainLayout from './layouts/MainLayout';
 import RequireAuth from './components/RequireAuth';
+import RouteError from './components/RouteError';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 
@@ -79,6 +80,7 @@ const createRouter = import.meta.env.VITE_HASH_ROUTER === 'true' ? createHashRou
 const router = createRouter([
   {
     element: <Root />,
+    errorElement: <RouteError />,
     children: [
       {
         element: <MainLayout />,
