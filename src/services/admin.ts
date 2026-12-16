@@ -2,7 +2,7 @@
 // RLS policies, guard triggers and security-definer RPCs that check is_staff()/is_admin().
 import { supabase } from '../lib/supabase';
 import type {
-  AdminUserRow, Advertisement, AdStatus, AuditLog, Banner, Report, ReportStatus, Review, ReviewStatus, SellerType, Store,
+  AdminUserRow, Advertisement, AppRole, AdStatus, AuditLog, Banner, Report, ReportStatus, Review, ReviewStatus, SellerType, Store,
 } from '../types/models';
 
 function check<T>(res: { data: T | null; error: unknown }): T {
@@ -29,6 +29,10 @@ export async function listUsers(query: string, page: number, pageSize = 25): Pro
 
 export async function setSuspended(userId: string, suspended: boolean, reason: string | null): Promise<void> {
   check(await supabase.from('profiles').update({ is_suspended: suspended, suspended_reason: suspended ? reason : null }).eq('id', userId));
+}
+
+export async function setRole(userId: string, role: AppRole, grant: boolean): Promise<void> {
+  check(await supabase.rpc('admin_set_role', { p_user: userId, p_role: role, p_grant: grant }));
 }
 
 export async function setSellerType(userId: string, sellerType: SellerType): Promise<void> {

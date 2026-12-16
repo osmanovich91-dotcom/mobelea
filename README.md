@@ -89,7 +89,11 @@ These settings cannot be stored in the repository. Set them before launch.
 3. **Email.** Email is optional for users, and is used for password reset links and email change confirmation. Configure a custom SMTP sender (Authentication → Emails) for production deliverability.
 4. **Optional: image transformations.** On a Pro plan you can set `VITE_IMAGE_TRANSFORMS=true` to serve resized ad thumbnails. Images are already compressed to WebP (max 1600px, about 1 MB) in the browser before upload.
 
-## Creating the first administrator
+## Administrators
+
+The account 01001121612 is an administrator. Administrators grant or remove the admin and moderator roles for other users in **Admin → Users**, through the `admin_set_role` database function. Nobody can change their own roles, and the last administrator cannot be removed. Every change is written to the audit log.
+
+### Creating the first administrator (fresh database)
 
 Admin rights can only be granted from a trusted backend context, never from the website. After the person has signed up, run this in the Supabase SQL editor:
 

@@ -7,8 +7,9 @@ import { EmptyState, ErrorState, LoadingBlock } from '../../components/Feedback'
 import { useI18n } from '../../contexts/I18nContext';
 import { useToast } from '../../contexts/ToastContext';
 import { useAsync } from '../../hooks/useAsync';
-import { listUsers, setSuspended } from '../../services/admin';
-import type { AdminUserRow } from '../../types/models';
+import { listUsers, setRole, setSuspended } from '../../services/admin';
+import { useAuth } from '../../contexts/AuthContext';
+import type { AdminUserRow, AppRole } from '../../types/models';
 import { formatDate, formatNumber } from '../../utils/format';
 import { formatEgyptPhone, phoneFromLoginEmail } from '../../utils/phone';
 import { errorKey } from '../../utils/errors';
@@ -18,6 +19,7 @@ const PAGE_SIZE = 25;
 export default function AdminUsers() {
   const { t, lang } = useI18n();
   const { notify } = useToast();
+  const { user: me } = useAuth();
   const [sp, setSp] = useSearchParams();
   const page = Math.max(1, Number(sp.get('page')) || 1);
   const query = sp.get('q') ?? '';
@@ -78,7 +80,19 @@ export default function AdminUsers() {
                     <td dir="ltr">{phoneFromLoginEmail(u.email) ? '—' : u.email ?? '—'}</td>
                     <td>{t(`admin.sellerTypes.${u.seller_type}`)}</td>
                     <td>{formatNumber(Number(u.ads_count), lang)}</td>
-                    <td>{(u.roles ?? []).map((r) => t(`admin.roleNames.${r}`)).join(', ') || '—'}</td>
+                    <td>
+                      {u.id === me?.id ? ((u.roles ?? []).map((r) => t(`admin.roleNames.${r}`)).join(', ') || '—') : (
+                        <div className="stack-sm" style={{ gap: 4 }}>
+                          {(['admin', 'moderator'] as AppRole[]).map((r) => (
+                            <label key={r} className="checkbox small" style={{ gap: 6 }}>
+                              <input type="checkbox" disabled={busy} checked={(u.roles ?? []).includes(r)}
+                                onChange={(e) => run(() => setRole(u.id, r, e.target.checked))} />
+                              <span>{t(`admin.roleNames.${r}`)}</span>
+                            </label>
+                          ))}
+                        </div>
+                      )}
+                    </td>
                     <td>{formatDate(u.created_at, lang)}</td>
                     <td>{u.last_sign_in_at ? formatDate(u.last_sign_in_at, lang) : '—'}</td>
                     <td>

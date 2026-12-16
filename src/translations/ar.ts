@@ -559,7 +559,7 @@ const ar: DeepString<Translations> = {
     sellerType: 'نوع البائع',
     sellerTypes: { individual: 'فرد', store: 'متجر' },
     roleNames: { admin: 'مدير', moderator: 'مشرف' },
-    rolesHint: 'تُمنح صلاحيات المدير والمشرف من محرر SQL في Supabase (راجع ملف README)، ولا يمكن منحها من الموقع.',
+    rolesHint: 'حدّد مدير أو مشرف لمنح الصلاحية أو إزالتها. المدير يدير كل شيء، والمشرف يراجع الإعلانات والبلاغات والتقييمات. لا يمكنك تغيير صلاحياتك الخاصة، ولا يمكن إزالة آخر مدير.',
     joined: 'تاريخ التسجيل',
     suspended: 'موقوف',
     reportStatuses: { open: 'مفتوح', reviewing: 'قيد المراجعة', resolved: 'تم الحل', dismissed: 'مرفوض' },

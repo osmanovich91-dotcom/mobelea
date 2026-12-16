@@ -555,7 +555,7 @@ const en = {
     sellerType: 'Seller type',
     sellerTypes: { individual: 'Individual', store: 'Store' },
     roleNames: { admin: 'Administrator', moderator: 'Moderator' },
-    rolesHint: 'Administrator and moderator roles are granted from the Supabase SQL editor (see README). They cannot be assigned from the website.',
+    rolesHint: 'Tick Administrator or Moderator to grant or remove a role. Administrators can manage everything, moderators handle ads, reports and reviews. You cannot change your own roles, and the last administrator cannot be removed.',
     joined: 'Joined',
     suspended: 'Suspended',
     reportStatuses: { open: 'Open', reviewing: 'Reviewing', resolved: 'Resolved', dismissed: 'Dismissed' },
