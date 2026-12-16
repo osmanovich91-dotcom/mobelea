@@ -1,5 +1,5 @@
 import { supabase } from '../lib/supabase';
-import { compressImage } from '../utils/image';
+import { compressImage, watermarkImage } from '../utils/image';
 import { randomFileName } from '../utils/storage';
 import type { AdCardData, AdCondition, Advertisement, AdStatus, SellerType, UsedCondition } from '../types/models';
 
@@ -114,9 +114,10 @@ async function uploadImages(userId: string, images: EditorImage[], onProgress?: 
       paths.push(img.path);
       continue;
     }
-    const compressed = await compressImage(img.file!);
-    const path = `${userId}/${randomFileName('webp')}`;
-    const { error } = await supabase.storage.from('ad-images').upload(path, compressed, { contentType: 'image/webp', cacheControl: '31536000' });
+    const compressed = await watermarkImage(await compressImage(img.file!));
+    const ext = compressed.type === 'image/jpeg' ? 'jpg' : 'webp';
+    const path = `${userId}/${randomFileName(ext)}`;
+    const { error } = await supabase.storage.from('ad-images').upload(path, compressed, { contentType: compressed.type, cacheControl: '31536000' });
     if (error) throw error;
     paths.push(path);
     done += 1;
